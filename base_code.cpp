@@ -1,4 +1,3 @@
-
 #include <GL/glew.h>
 #include <GLFW/glfw3.h>
 
@@ -17,13 +16,13 @@ static unsigned int CompileShader(unsigned int type, const std::string& source)
 
     // ERROR HANDLING
     int result;
-    glGetShaderiv(id, GL_COMPILE_STATUS, &result);
+    glGetShaderiv(id, GL_COMPILE_STATUS, &result); // Basically what is the compilation status of shader id
 
     if (!result) {
-        int length;
-        glGetShaderiv(id, GL_INFO_LOG_LENGTH, &length);
-        char* message = (char*)alloca(length * sizeof(char));
-        glGetShaderInfoLog(id, length, &length, message);
+        int length;   // Creating a variable for error message length
+        glGetShaderiv(id, GL_INFO_LOG_LENGTH, &length);       // Returns how long the message is
+        char* message = (char*)alloca(length * sizeof(char)); // Allocating memory for the error message
+        glGetShaderInfoLog(id, length, &length, message);     // Getting the actual error message
         std::cout << "Failed to compile shader: " << (type == GL_VERTEX_SHADER ? "vertex" : "fragment" ) << "\n";
         std::cout << message << std::endl;
         glDeleteShader(id);
